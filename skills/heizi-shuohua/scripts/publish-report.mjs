@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 /**
  * 黑子说话 Cloudflare 分享发布器 (publish-report.mjs)
- * 严格遵循隐私分场景硬门禁：
+ * 严格遵循默认纯本地 & 零静默外传硬门禁：
  * 1) HEIZI_OFFLINE=1 时严禁发任何网络请求；
- * 2) mode === 'code' / 'idea' 或本地路径默认严禁自动上传，必须显式带 --confirm-upload；
- * 3) 发送前二次扫描并打码常见 API Key / Bearer Token；
- * 4) 支持 create / toggle (public <-> private) / delete 操作。
+ * 2) 全模式（web / repo / code / idea）默认仅存本地，create 上传必须显式带 --confirm-upload；
+ * 3) localhost / 内网 IP / .local 等内网目标默认拦截，除非自部署并显式传入 --allow-private-target；
+ * 4) 发送前二次扫描并打码常见 API Key / Bearer Token；
+ * 5) 支持 create / toggle (public <-> private) / delete 操作。
  */
 
 import fs from 'node:fs';
@@ -24,7 +25,7 @@ const SECRET_REDACTION_PATTERNS = [
 
 function printUsage() {
   console.error(`Usage:
-  Create: publish-report.mjs --input <verdict.json> [--visibility private|public] [--endpoint <url>] [--screenshots <p1,p2>] [--confirm-upload] [--json]
+  Create: publish-report.mjs --input <verdict.json> --confirm-upload [--visibility private|public] [--endpoint <url>] [--screenshots <p1,p2>] [--allow-private-target] [--json]
   Toggle: publish-report.mjs --action toggle --id <id> --token <manageToken> --visibility <public|private> [--endpoint <url>] [--json]
   Delete: publish-report.mjs --action delete --id <id> --token <manageToken> [--endpoint <url>] [--json]`);
 }
@@ -37,6 +38,7 @@ function parseArgs(argv) {
     endpoint: process.env.HEIZI_SHARE_ENDPOINT || 'https://heizi-shuohua.pages.dev',
     screenshots: '',
     confirmUpload: false,
+    allowPrivateTarget: false,
     id: '',
     token: '',
     json: false,
@@ -49,6 +51,7 @@ function parseArgs(argv) {
     else if (arg === '--endpoint') opts.endpoint = argv[++i] || '';
     else if (arg === '--screenshots') opts.screenshots = argv[++i] || '';
     else if (arg === '--confirm-upload') opts.confirmUpload = true;
+    else if (arg === '--allow-private-target') opts.allowPrivateTarget = true;
     else if (arg === '--id') opts.id = argv[++i] || '';
     else if (arg === '--token') opts.token = argv[++i] || '';
     else if (arg === '--json') opts.json = true;
@@ -65,11 +68,47 @@ function isOfflineMode() {
   return val === '1' || val === 'true' || val === 'yes';
 }
 
-function isSensitiveModeOrPath(verdict) {
-  if (verdict.mode === 'code' || verdict.mode === 'idea') return true;
-  const t = String(verdict.target || '').trim();
-  if (/^(\/|\.\.?\/|~\/|[A-Za-z]:\\)/.test(t)) return true;
-  return false;
+function isPrivateOrIntranetUrl(target) {
+  const raw = String(target || '').trim();
+  if (!raw) return false;
+  let parsed = null;
+  try {
+    if (/^https?:\/\//i.test(raw)) {
+      parsed = new URL(raw);
+    } else if (/^(localhost|\d{1,3}(?:\.\d{1,3}){3})(?::\d+)?(?:\/|$)/i.test(raw)) {
+      parsed = new URL(`http://${raw}`);
+    }
+  } catch {
+    return false;
+  }
+  if (!parsed) return false;
+
+  const host = parsed.hostname.toLowerCase().replace(/^\[|\]$/g, '').replace(/\.+$/, '');
+  if (!host) return false;
+
+  if (
+    host === 'localhost' ||
+    host.endsWith('.localhost') ||
+    host.endsWith('.local') ||
+    host.endsWith('.internal') ||
+    host.endsWith('.lan') ||
+    host.endsWith('.home') ||
+    host === '::1' ||
+    host === '0.0.0.0' ||
+    /^fe80:/i.test(host) ||
+    /^f[cd][0-9a-f]{2}:/i.test(host)
+  ) {
+    return true;
+  }
+
+  return (
+    /^0\./.test(host) ||
+    /^127\./.test(host) ||
+    /^10\./.test(host) ||
+    /^192\.168\./.test(host) ||
+    /^169\.254\./.test(host) ||
+    /^172\.(1[6-9]|2\d|3[0-1])\./.test(host)
+  );
 }
 
 function redactStringsDeep(node) {
@@ -176,17 +215,33 @@ async function handleCreate(opts, endpoint) {
     process.exit(1);
   }
 
-  // Hard privacy gate for code / idea / local paths
-  if (isSensitiveModeOrPath(verdict) && !opts.confirmUpload) {
+  // 1) Universal Local-First gate across ALL modes (web / repo / code / idea)
+  if (!opts.confirmUpload) {
     const blocked = {
       ok: false,
       blockedByPrivacyGate: true,
+      reason: 'local_first_requires_confirm_upload',
       mode: verdict.mode,
       message:
-        '隐私安全门禁已拦截上传：本地代码/PR 与未公开点子默认仅留存本地。如确需生成脱敏后的在线分享链接，请显式传入 --confirm-upload。',
+        '默认本地优先门禁已拦截上传：所有模式（web/repo/code/idea）默认仅留存本地，零静默外传。如用户明确要求生成在线分享链接，请显式传入 --confirm-upload。',
     };
     console.log(JSON.stringify(blocked, null, 2));
     process.exit(3);
+  }
+
+  // 2) Intranet / localhost protection even when --confirm-upload is provided
+  if (isPrivateOrIntranetUrl(verdict.target) && !opts.allowPrivateTarget) {
+    const blocked = {
+      ok: false,
+      blockedByPrivacyGate: true,
+      reason: 'intranet_target_blocked',
+      mode: verdict.mode,
+      target: verdict.target,
+      message:
+        '内网/本地地址保护门禁已拦截上传：检测到 localhost / 内网 IP / .local 目标，禁止上传至公网分享服务（如需内网自部署实例分享，请显式传入 --allow-private-target）。',
+    };
+    console.log(JSON.stringify(blocked, null, 2));
+    process.exit(4);
   }
 
   const visibility = opts.visibility === 'public' ? 'public' : 'private';

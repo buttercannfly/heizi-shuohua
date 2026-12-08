@@ -100,7 +100,7 @@
 ### 📰 《黑子日报》已签发：<targetLabel>
 
 - **判决档案**：[heizi-report.md](file://...) ｜ [黑子日报长图 HTML](file://...)
-- **分享链接**（仅公开目标或已确认上传时输出）：`<shareUrl>`（状态：`private 仅凭链接可见` / `public 已上公开处刑墙`｜附管理撤回指令说明；若为本地代码/PRD 默认保留本地，提醒可用 `--confirm-upload` 主动生成链接）
+- **分发状态**：默认**仅存本地（零上传）**；若用户已明确授权生成云端分享，补充 `<shareUrl>`（`private 仅凭链接可见` / `public 已上公开处刑墙`｜附管理撤回指令说明）；如仍为纯本地，可简短提示“如需生成 Cloudflare 分享链接可说一声”。
 - **存活时间**：`<survivalTime>`
 - **公章定级**：**`【<stampText>】`**（综合 `<overallScore> / 10` · AI 味 `<aiSlopIndex>/100`）
 - **一句话死刑判决**：<oneLineVerdict>

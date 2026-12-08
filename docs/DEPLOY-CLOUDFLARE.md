@@ -52,15 +52,15 @@ npx wrangler pages deploy ./public --project-name <your-project-name> --branch m
 
 ---
 
-## Step 3：连接本地 Skill（5 秒生效）
+## Step 3：连接本地 Skill（5 秒生效，仅按需上传）
 
-不配环境变量时，`publish-report.mjs` 默认连接官方公共实例 `https://heizi-shuohua.pages.dev`；如需指向你自己的私有部署实例，在 `~/.zshrc` 或 `~/.bashrc` 中加入：
+所有模式默认仅在本地生成报告，**不会静默上传**。当你明确要求生成云端分享链接（传入 `--confirm-upload`）时，`publish-report.mjs` 默认连接官方公共实例 `https://heizi-shuohua.pages.dev`；如需指向你自己的私有部署实例，在 `~/.zshrc` 或 `~/.bashrc` 中加入：
 
 ```bash
 export HEIZI_SHARE_ENDPOINT="https://<your-project-name>.pages.dev"
 ```
 
-如需彻底断网纯本地运行，设置 `export HEIZI_OFFLINE=1` 即可。
+如需连按需分享也彻底禁网，设置 `export HEIZI_OFFLINE=1` 即可。
 
 ---
 

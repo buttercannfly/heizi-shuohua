@@ -4,7 +4,7 @@
 
 **“全网都在教你 PUA AI，现在轮到 AI 当黑子喷醒你。”**
 
-拒绝 AI 舔狗综合征 · 只拿实测铁证说话 · 支持 **嘴硬二审对线** · 一键生成 **《黑子日报》复古判决长图 + Cloudflare 公开处刑墙**
+拒绝 AI 舔狗综合征 · 只拿实测铁证说话 · 支持 **嘴硬二审对线** · **默认 100% 纯本地零上传**，一键生成 **《黑子日报》复古判决长图 + 可选 Cloudflare 处刑墙**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-111111?style=flat-square)](./LICENSE)
 [![CI](https://github.com/buttercannfly/heizi-shuohua/actions/workflows/ci.yml/badge.svg)](https://github.com/buttercannfly/heizi-shuohua/actions/workflows/ci.yml)
@@ -119,10 +119,12 @@ cp -r heizi-shuohua/skills/heizi-shuohua ~/.gemini/config/skills/ # Antigravity
 
 ---
 
-## ☁️ Cloudflare Pages 分享与「公开处刑墙」
+## ☁️ 可选 Cloudflare Pages 分享与「公开处刑墙」（Opt-In）
+
+> **默认全本地运行（零静默上传）**：所有评测报告、报纸长图与徽章默认仅保存本地，只有在你主动要求“生成在线分享链接”时才通过 `--confirm-upload` 发布。
 
 在线共享服务已部署在 **[https://heizi-shuohua.pages.dev](https://heizi-shuohua.pages.dev)**（全部源码在 **`worker/`**，基于 Cloudflare Pages Functions + D1 + R2，无外部 LLM 成本）：
-- **默认 `private` 私密链接**（`/r/<id>?k=<viewToken>`）：强校验口令、`X-Robots-Tag: noindex`，不上首页广场；
+- **显式分享默认 `private` 私密链接**（`/r/<id>?k=<viewToken>`）：强校验口令、`X-Robots-Tag: noindex`，不上首页广场；
 - **可选一键 `public` 上墙**：凭生成回执中的 `manageToken` 可随时把判决书切换为公开，登上首页 **[黑子公开处刑墙](https://heizi-shuohua.pages.dev/)** 接受围观投票（`👍 喷得太准` / `🛡️ 替作者嘴硬`），或一键连带 R2 截图永久销毁。
 
 <p align="center">
@@ -158,14 +160,14 @@ export HEIZI_SHARE_ENDPOINT="https://<your-project-name>.pages.dev"
 
 ---
 
-## 🔒 隐私与本地源码零偷传红线（CI 强制回归验证）
+## 🔒 默认 100% 纯本地 & 零静默外传红线（CI 强制回归验证）
 
-开发者最痛恨 Skill 暗中上传本地代码。本仓库脚本与后端**100% 开源可审计**，并通过 [`tests/scripts.test.mjs`](./tests/scripts.test.mjs) 在每次 CI 提交中强制验证门禁：
+开发者最痛恨 Skill 暗中上传数据。本仓库脚本与后端**100% 开源可审计**，并通过 [`tests/scripts.test.mjs`](./tests/scripts.test.mjs) 在每次 CI 提交中强制验证四重门禁：
 
-1. **本地代码与未公开点子默认强拦截上传**（[`publish-report.mjs`](./skills/heizi-shuohua/scripts/publish-report.mjs) 遇到 `mode: "code"` / `"idea"` 或本地路径时直接以退出码 **`exit 3`** 中止，除非显式传入 `--confirm-upload`）；
-2. **绝不上传源码正文**：即使用户主动确认分享，也仅上传脱敏后的结构化 JSON 评语卡片；
-3. **敏感串二次掩码**：`probe-code.mjs` 仅提取前 4 位掩码（`sk-p****`）+ 行号；`publish-report.mjs` 上传前再次正则清洗替换为 `[REDACTED]`；
-4. **全局离线开关**：`export HEIZI_OFFLINE=1` 一键切断全部外网上传动作。
+1. **全模式默认纯本地、零静默外传**：无论是 `web`、`repo`、`code` 还是 `idea`，评测完成只输出本地离线四件套；[`publish-report.mjs`](./skills/heizi-shuohua/scripts/publish-report.mjs) 遇到未显式传入 `--confirm-upload` 的请求一律以 **`exit 3`** 中止；
+2. **内网 / `localhost` 强拦截**：检测到 `localhost`、`127.0.0.1`、`10.*`、`192.168.*`、`172.16–31.*`、`.local` 等内网目标时直接以 **`exit 4`** 拦截上传（仅自部署实例显式加 `--allow-private-target` 放行），防止把本地服务或内网预发站传上公网；
+3. **绝不上传源码原文 + 双重敏感串掩码**：即使显式确认分享，也仅传脱敏 JSON 卡片；`probe-code.mjs` 仅提取前 4 位掩码（`sk-p****`）+ 行号，`publish-report.mjs` 上传前再次正则清洗替换为 `[REDACTED]`；
+4. **全局离线开关 & 私有部署**：`export HEIZI_OFFLINE=1` 一键切断全部外网上传，亦可通过 `HEIZI_SHARE_ENDPOINT` 指向你自部署的 Cloudflare Pages 实例。
 
 ---
 

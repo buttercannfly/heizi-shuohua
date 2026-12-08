@@ -85,4 +85,61 @@ test('publish-report.mjs privacy gate blocks code-mode upload without --confirm-
   const data = JSON.parse(res.stdout);
   assert.equal(data.ok, false);
   assert.equal(data.blockedByPrivacyGate, true);
+  assert.equal(data.reason, 'local_first_requires_confirm_upload');
+});
+
+test('publish-report.mjs local-first gate blocks web-mode upload without --confirm-upload', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'heizi-web-gate-'));
+  try {
+    const verdictPath = path.join(tmpDir, 'verdict.json');
+    fs.writeFileSync(
+      verdictPath,
+      JSON.stringify({ version: 1, mode: 'web', target: 'https://example.com/' }),
+      'utf8',
+    );
+    const res = spawnSync(
+      process.execPath,
+      [path.join(SCRIPTS_DIR, 'publish-report.mjs'), '--input', verdictPath, '--json'],
+      { encoding: 'utf8' },
+    );
+    assert.equal(res.status, 3, `expected exit code 3, got ${res.status}: ${res.stderr}`);
+    const data = JSON.parse(res.stdout);
+    assert.equal(data.ok, false);
+    assert.equal(data.blockedByPrivacyGate, true);
+    assert.equal(data.reason, 'local_first_requires_confirm_upload');
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('publish-report.mjs intranet gate blocks localhost and RFC1918 targets even with --confirm-upload', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'heizi-intranet-gate-'));
+  try {
+    for (const target of ['http://localhost:3000/', 'http://192.168.1.10/admin']) {
+      const verdictPath = path.join(tmpDir, 'verdict.json');
+      fs.writeFileSync(
+        verdictPath,
+        JSON.stringify({ version: 1, mode: 'web', target }),
+        'utf8',
+      );
+      const res = spawnSync(
+        process.execPath,
+        [
+          path.join(SCRIPTS_DIR, 'publish-report.mjs'),
+          '--input',
+          verdictPath,
+          '--confirm-upload',
+          '--json',
+        ],
+        { encoding: 'utf8' },
+      );
+      assert.equal(res.status, 4, `expected exit code 4 for ${target}, got ${res.status}: ${res.stderr}`);
+      const data = JSON.parse(res.stdout);
+      assert.equal(data.ok, false);
+      assert.equal(data.blockedByPrivacyGate, true);
+      assert.equal(data.reason, 'intranet_target_blocked');
+    }
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
 });

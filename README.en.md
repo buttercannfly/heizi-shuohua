@@ -4,7 +4,7 @@
 
 **"Everyone teaches you how to prompt AI into flattering you. Now it's AI's turn to roast you awake."**
 
-Evidence-only audits · Zero sycophancy · Interactive **Appeals Court** clapbacks · Retro **Heizi Daily** newspaper cards + optional **Cloudflare** private/public Hall of Shame
+Evidence-only audits · Zero sycophancy · Interactive **Appeals Court** clapbacks · **100% Local-First by default (zero silent uploads)** with retro **Heizi Daily** cards + opt-in **Cloudflare** Hall of Shame
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-111111?style=flat-square)](./LICENSE)
 [![CI](https://github.com/buttercannfly/heizi-shuohua/actions/workflows/ci.yml/badge.svg)](https://github.com/buttercannfly/heizi-shuohua/actions/workflows/ci.yml)
@@ -108,10 +108,12 @@ Each audit outputs 4 local artifacts: `heizi-report.md`, standalone `heizi-newsp
 
 ---
 
-## ☁️ Cloudflare Pages Share Service & Live Hall of Shame (`worker/`)
+## ☁️ Opt-In Cloudflare Pages Share Service & Live Hall of Shame (`worker/`)
+
+> **100% Local-First by Default**: Every roast stays strictly on your machine until you explicitly ask to generate a share link (`--confirm-upload`).
 
 Hosted at **[https://heizi-shuohua.pages.dev](https://heizi-shuohua.pages.dev)** (open-source Cloudflare Pages Functions + D1 + R2 in `worker/`, zero LLM cost):
-- **Private by token** (`/r/<id>?k=<viewToken>`): `noindex` headers, hidden from homepage feed;
+- **Private by token when shared** (`/r/<id>?k=<viewToken>`): `noindex` headers, hidden from homepage feed;
 - **One-click public Hall of Shame**: Toggle with `manageToken` to publish on **[the live wall](https://heizi-shuohua.pages.dev/)** for community voting (`Fair Roast` vs `Defend Author`), or permanently delete along with R2 screenshots.
 
 <p align="center">
@@ -122,12 +124,12 @@ Hosted at **[https://heizi-shuohua.pages.dev](https://heizi-shuohua.pages.dev)**
 
 ---
 
-## 🔒 Privacy & Local-Code Zero-Upload Guarantee (Verified in CI)
+## 🔒 100% Local-First & Zero Silent Uploads (Verified in CI)
 
-1. **Local code & ideas hard-blocked from auto-upload**: [`publish-report.mjs`](./skills/heizi-shuohua/scripts/publish-report.mjs) exits with status **`3`** (`blockedByPrivacyGate: true`, asserted in [`tests/scripts.test.mjs`](./tests/scripts.test.mjs)) on `code` or `idea` modes unless `--confirm-upload` is explicitly passed.
-2. **Never uploads raw source code**: Even with `--confirm-upload`, only redacted structured critique JSON is transmitted.
-3. **Double secret redaction**: `probe-code.mjs` emits only 4-char masked previews (`sk-p****`) + `file:line`; `publish-report.mjs` scrubs token patterns to `[REDACTED]` pre-flight.
-4. **Offline kill-switch**: `export HEIZI_OFFLINE=1` disables all outbound sharing calls.
+1. **Universal Local-First gate across ALL 4 modes**: `web`, `repo`, `code`, and `idea` all stay 100% local by default; [`publish-report.mjs`](./skills/heizi-shuohua/scripts/publish-report.mjs) exits with status **`3`** (`blockedByPrivacyGate: true`, asserted in [`tests/scripts.test.mjs`](./tests/scripts.test.mjs)) on every mode unless `--confirm-upload` is explicitly passed.
+2. **Intranet & localhost upload blocker**: Even with `--confirm-upload`, targeting `localhost`, `127.0.0.1`, RFC1918 private IPs (`10.*`, `192.168.*`, `172.16–31.*`), or `.local`/`.internal` hosts hard-fails with status **`4`** unless self-hosting with `--allow-private-target`.
+3. **Never uploads raw source code + double secret redaction**: `probe-code.mjs` emits only 4-char masked previews (`sk-p****`) + `file:line`; `publish-report.mjs` scrubs token patterns to `[REDACTED]` pre-flight.
+4. **Offline kill-switch & self-hosting**: `export HEIZI_OFFLINE=1` disables all outbound sharing calls, or set `HEIZI_SHARE_ENDPOINT` to your own Cloudflare Pages deployment.
 
 ---
 
