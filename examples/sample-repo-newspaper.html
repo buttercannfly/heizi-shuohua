@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>黑子日报 · hyper-agent-scaffold（样板·开源仓库）</title>
+  <style>
+    :root {
+      --paper: #F5F0E6;
+      --paper-dark: #EAE2D1;
+      --ink: #111111;
+      --ink-muted: #4A443C;
+      --red: #D62828;
+      --rule: 2px solid #111111;
+      --serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 12px 48px;
+      background: #E2DACB;
+      background-image: radial-gradient(rgba(17,17,17,0.06) 1px, transparent 0);
+      background-size: 16px 16px;
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.55;
+    }
+    .toolbar {
+      max-width: 880px;
+      margin: 0 auto 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .btn {
+      appearance: none;
+      border: 2px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 14px;
+      cursor: pointer;
+    }
+    .btn.primary { background: var(--ink); color: var(--paper); }
+    .btn.red { background: var(--red); color: #FFF8F0; border-color: var(--red); }
+    .newspaper {
+      max-width: 880px;
+      margin: 0 auto;
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      box-shadow: 8px 8px 0 var(--ink);
+      padding: 26px 28px;
+      position: relative;
+    }
+    .masthead {
+      border-bottom: 4px double var(--ink);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+    .masthead-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 12px;
+      border-top: 1px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      padding: 4px 0;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .masthead-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .masthead-title h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(32px, 5vw, 50px);
+      letter-spacing: 0.08em;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+    .masthead-sub {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+    .hero-panel {
+      position: relative;
+      border-bottom: var(--rule);
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+    }
+    .target-kicker {
+      font-family: var(--mono);
+      font-size: 12px;
+      background: var(--ink);
+      color: var(--paper);
+      display: inline-block;
+      padding: 3px 8px;
+      margin-bottom: 10px;
+      word-break: break-all;
+    }
+    .headline {
+      font-family: var(--serif);
+      font-size: clamp(22px, 3.4vw, 32px);
+      font-weight: 900;
+      line-height: 1.28;
+      margin: 0 150px 10px 0;
+    }
+    .stamp-seal {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 132px;
+      height: 132px;
+      border: 4px solid var(--red);
+      border-radius: 50%;
+      color: var(--red);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transform: rotate(-12deg);
+      font-family: var(--serif);
+      background: rgba(214, 40, 40, 0.04);
+      box-shadow: inset 0 0 0 2px var(--red);
+      user-select: none;
+    }
+    .stamp-seal .stamp-main {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      border-top: 2px solid var(--red);
+      border-bottom: 2px solid var(--red);
+      padding: 2px 6px;
+    }
+    .stamp-seal .stamp-sub {
+      font-family: var(--mono);
+      font-size: 10px;
+      margin-top: 4px;
+      font-weight: 700;
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: var(--rule);
+      background: var(--paper-dark);
+      margin-bottom: 20px;
+    }
+    .kpi-cell {
+      padding: 12px 14px;
+      border-right: var(--rule);
+    }
+    .kpi-cell:last-child { border-right: none; }
+    .kpi-label { font-family: var(--mono); font-size: 11px; color: var(--ink-muted); }
+    .kpi-val { font-family: var(--serif); font-size: 24px; font-weight: 900; margin-top: 2px; }
+    .kpi-val.small { font-family: var(--sans); font-size: 14px; font-weight: 700; line-height: 1.35; }
+    .slop-bar { height: 8px; border: 1px solid var(--ink); background: #fff; margin-top: 6px; }
+    .slop-fill { height: 100%; background: var(--red); }
+    .section-bar {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 6px 12px;
+      font-family: var(--serif);
+      font-weight: 800;
+      font-size: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 20px 0 12px;
+    }
+    .section-bar .cnt { font-family: var(--mono); font-size: 11px; opacity: 0.85; }
+    table.grid-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: var(--rule);
+      font-size: 14px;
+    }
+    .grid-table th, .grid-table td {
+      border: 1px solid var(--ink);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .grid-table th { background: var(--paper-dark); font-family: var(--mono); font-size: 12px; }
+    .dim-hat { font-weight: 700; white-space: nowrap; }
+    .dim-score { text-align: center !important; white-space: nowrap; font-family: var(--mono); color: var(--red); }
+    .finding-card {
+      border: var(--rule);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #FAF6EE;
+    }
+    .finding-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .finding-head h3 { margin: 0; font-family: var(--serif); font-size: 17px; font-weight: 900; }
+    .sev-pill {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 8px;
+    }
+    .hat-tag, .scope-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      border: 1px solid var(--ink);
+      padding: 1px 6px;
+      background: var(--paper);
+    }
+    .roast-line { margin: 0 0 10px; font-size: 14px; }
+    .proof-box {
+      background: #181818;
+      color: #F4EFE4;
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      overflow-x: auto;
+      border-left: 4px solid var(--red);
+    }
+    .proof-label {
+      display: block;
+      font-size: 10px;
+      color: #FCA5A5;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+    .proof-box code { white-space: pre-wrap; word-break: break-word; }
+    .shot-box {
+      margin: 12px 0 0;
+      border: 1px solid var(--ink);
+      background: #fff;
+      padding: 6px;
+    }
+    .shot-box img { width: 100%; height: auto; display: block; }
+    .shot-box figcaption { font-family: var(--mono); font-size: 11px; color: var(--ink-muted); margin-top: 4px; }
+    .shots-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .appeal-card { border: var(--rule); padding: 12px; margin-bottom: 10px; background: #FAF6EE; }
+    .appeal-round { font-family: var(--mono); font-size: 11px; font-weight: 700; margin-bottom: 6px; }
+    .bubble { padding: 8px 10px; border: 1px solid var(--ink); margin-bottom: 8px; font-size: 13px; }
+    .bubble.excuse { background: #FFFDF9; }
+    .bubble.clapback { background: #FCE8E6; border-color: var(--red); }
+    .bubble .role {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 800;
+      margin-right: 8px;
+      padding: 1px 6px;
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .bubble.clapback .role { background: var(--red); }
+    .appendix-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+    .appendix-pills span {
+      border: 1px solid var(--ink);
+      background: var(--paper-dark);
+      padding: 3px 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    .limit-list { margin: 6px 0 0 18px; font-size: 13px; color: var(--ink-muted); }
+    .limit-note { font-size: 13px; color: var(--ink-muted); }
+    .share-banner {
+      margin-top: 14px;
+      padding: 8px 12px;
+      border: 1px dashed var(--ink);
+      background: var(--paper-dark);
+      font-family: var(--mono);
+      font-size: 12px;
+      word-break: break-all;
+    }
+    .paper-footer {
+      border-top: 4px double var(--ink);
+      margin-top: 22px;
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    .install-pill {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 5px 10px;
+      font-weight: 700;
+    }
+    @media (max-width: 680px) {
+      .newspaper { padding: 18px 14px; }
+      .headline { margin-right: 0; }
+      .stamp-seal { position: static; margin: 10px 0; width: 108px; height: 108px; }
+      .kpi-strip { grid-template-columns: 1fr; }
+      .kpi-cell { border-right: none; border-bottom: var(--rule); }
+      .kpi-cell:last-child { border-bottom: none; }
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none; }
+      .newspaper { box-shadow: none; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div><strong>黑子日报 · HEIZI DAILY</strong>（单文件可离线分享）</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn red" id="btnExportPng">一键存长图 / 打印 PDF</button>
+      <button class="btn" id="btnPrint">系统打印存 PDF</button>
+    </div>
+  </div>
+  <main class="newspaper" id="newspaperRoot">
+    <header class="masthead">
+      <div class="masthead-meta">
+        <span>第 2026.1208-R 期 · 2026-12-08</span>
+        <span>审讯模式：开源仓库验尸审讯 (Full 全量处刑)</span>
+        <span>发行：黑子说话裁判所 · 绝不舔狗</span>
+      </div>
+      <div class="masthead-title">
+        <h1>黑子日报</h1>
+        <span class="masthead-sub">HEIZI DAILY · EVIDENCE-ONLY VERDICT</span>
+      </div>
+    </header>
+
+    <section class="hero-panel">
+      <div class="target-kicker">被审判对象：hyper-agent-scaffold（样板·开源仓库） · sample-org/hyper-agent-scaffold</div>
+      <h2 class="headline">“README 吹得像企业级下一代框架，点进目录树一看 1 个单文件脚本配 9 个装饰徽章，连 LICENSE 都没写。”</h2>
+      <div class="stamp-seal" aria-label="裁判公章">
+        <span class="stamp-main">当场劝退</span>
+        <span class="stamp-sub">3.6 / 10</span>
+      </div>
+    </section>
+
+    <section class="kpi-strip">
+      <div class="kpi-cell">
+        <div class="kpi-label">VERDICT SCORE // 死刑分</div>
+        <div class="kpi-val" style="color:var(--red);">3.6 <span style="font-size:14px;color:var(--ink);">/ 10</span></div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-label">SURVIVAL TIME // 客户存活</div>
+        <div class="kpi-val small">18 秒（看到 README 贴了 9 个徽章但仓库里没有 tests/ 目录直接关页）</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-label">AI SLOP // 模板黑话浓度</div>
+        <div class="kpi-val" style="font-size:20px;">74<span style="font-size:12px;">%</span></div>
+        <div class="slop-bar"><div class="slop-fill" style="width:74%;"></div></div>
+      </div>
+    </section>
+
+    <section class="newspaper-block">
+      <div class="section-bar"><span>📊 残酷多维打分表</span><span class="cnt">7 分算凑合，10 分不存在</span></div>
+      <table class="grid-table">
+        <thead><tr><th>审判人格</th><th>得分</th><th>一句话毒评</th></tr></thead>
+        <tbody>
+      <tr>
+        <td class="dim-hat">[挑刺Star客] README 含金量</td>
+        <td class="dim-score"><strong>4</strong> / 10</td>
+        <td class="dim-comment">贴了 9 个 Shields 徽章却连 1 张真实运行截图都没有。</td>
+      </tr>
+      <tr>
+        <td class="dim-hat">[源码侦探] 源码实现</td>
+        <td class="dim-score"><strong>4</strong> / 10</td>
+        <td class="dim-comment">整个项目核心代码 180 行，文档倒是写了 4000 字。</td>
+      </tr>
+      <tr>
+        <td class="dim-hat">[维护验尸官] 工程纪律</td>
+        <td class="dim-score"><strong>3</strong> / 10</td>
+        <td class="dim-comment">最近 20 条 commit 里 14 条叫 update / fix，0 测试 0 CI。</td>
+      </tr>
+      <tr>
+        <td class="dim-hat">[安全与依赖] 合规卫生</td>
+        <td class="dim-score"><strong>3</strong> / 10</td>
+        <td class="dim-comment">根目录直接把 .DS_Store 和 .env 模板混一起提交，无 LICENSE。</td>
+      </tr>
+      <tr>
+        <td class="dim-hat">[竞品处刑官] 生态对比</td>
+        <td class="dim-score"><strong>4</strong> / 10</td>
+        <td class="dim-comment">老牌替代品单测齐全还支持插件，你这连 npm test 都报错。</td>
+      </tr></tbody>
+      </table>
+    </section>
+
+    
+      <section class="sev-section">
+        <div class="section-bar"><span>💀 P0 · 当场劝退</span><span class="cnt">1 项罪证</span></div>
+        
+          <article class="finding-card">
+            <div class="finding-head">
+              <span class="sev-pill" style="background:#D62828;color:#FFF8F0;">P0-1</span>
+              <span class="hat-tag">[挑刺Star客]</span>
+              <span class="scope-tag">README</span>
+              <h3>Live Demo 链接直接 404，安装命令缺前置包报错</h3>
+            </div>
+            <p class="roast-line"><strong>毒舌原话：</strong>首页第一行写着“点击体验在线 Demo”，点进去 Vercel 报 DEPLOYMENT_NOT_FOUND，求 Star 之前自己点过一次吗？</p>
+            <div class="proof-box"><span class="proof-label">HARD PROOF // 铁证</span><code>homepageProbe: GET https://hyper-demo.vercel.app -&gt; HTTP 404 (DEPLOYMENT_NOT_FOUND)</code></div>
+            
+          </article>
+      </section>
+      <section class="sev-section">
+        <div class="section-bar"><span>🤬 P1 · 边骂边用</span><span class="cnt">1 项罪证</span></div>
+        
+          <article class="finding-card">
+            <div class="finding-head">
+              <span class="sev-pill" style="background:#111111;color:#F5F0E6;">P1-1</span>
+              <span class="hat-tag">[安全与依赖审计]</span>
+              <span class="scope-tag">仓库根目录</span>
+              <h3>开源仓库缺 LICENSE，用你的代码等于裸奔侵权</h3>
+            </div>
+            <p class="roast-line"><strong>毒舌原话：</strong>求 Star 求得飞起，LICENSE 文件却空白——按 GitHub 默认版权，谁敢 fork 上生产谁就是侵权，哪个正经团队敢用？</p>
+            <div class="proof-box"><span class="proof-label">HARD PROOF // 铁证</span><code>GitHub API meta.license = null; 根目录文件树无 LICENSE / COPYING</code></div>
+            
+          </article>
+      </section>
+    
+    <section class="newspaper-block">
+      <div class="section-bar"><span>⚔️ 竞品公开处刑台</span><span class="cnt">没有对比就没有伤害</span></div>
+      <table class="grid-table">
+        <thead><tr><th>现存替代竞品</th><th>客观降维优势（铁证）</th></tr></thead>
+        <tbody>
+          <tr><td class="comp-name"><a href="https://github.com/vercel/ai" target="_blank" rel="noopener noreferrer">同类高星 CLI 框架</a></td><td>完整 MIT 协议、数百个真实单测与清晰多包发布流</td></tr>
+        </tbody>
+      </table>
+    </section>
+    
+    
+
+    <section class="newspaper-block">
+      <div class="section-bar"><span>🧾 探针取证记录与边界声明</span><span class="cnt">只讲实测铁证</span></div>
+      <div class="appendix-pills"><span><b>水提交占比:</b> 70% (14/20)</span><span><b>测试 / CI:</b> False / False</span><span><b>LICENSE:</b> MISSING</span></div>
+      <ul class="limit-list"><li>示例脱敏样板数据，用于展示 repo 模式黑子日报排版效果。</li></ul>
+      
+    </section>
+
+    <footer class="paper-footer">
+      <span>不服可嘴硬二审 · 想改请认栽报编号</span>
+      <span class="install-pill">npx skills add buttercannfly/heizi-shuohua</span>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById('btnPrint')?.addEventListener('click', () => window.print());
+    document.getElementById('btnExportPng')?.addEventListener('click', async () => {
+      const root = document.getElementById('newspaperRoot');
+      if (!root) return;
+      try {
+        const w = Math.max(root.scrollWidth, 880);
+        const h = root.scrollHeight + 40;
+        const clone = root.cloneNode(true);
+        const styleText = Array.from(document.querySelectorAll('style')).map(s => s.textContent).join('\n');
+        const svgStr = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '">' +
+          '<foreignObject width="100%" height="100%">' +
+          '<div xmlns="http://www.w3.org/1999/xhtml" style="background:#F5F0E6;padding:16px;">' +
+          '<style>' + styleText + '</style>' +
+          clone.outerHTML +
+          '</div></foreignObject></svg>';
+        const img = new Image();
+        const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        img.onload = () => {
+          const scale = 2;
+          const canvas = document.createElement('canvas');
+          canvas.width = w * scale;
+          canvas.height = h * scale;
+          const ctx = canvas.getContext('2d');
+          ctx.scale(scale, scale);
+          ctx.fillStyle = '#F5F0E6';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0);
+          URL.revokeObjectURL(url);
+          canvas.toBlob((pngBlob) => {
+            if (!pngBlob) { window.print(); return; }
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(pngBlob);
+            a.download = 'heizi-daily-' + Date.now() + '.png';
+            a.click();
+          }, 'image/png');
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); window.print(); };
+        img.src = url;
+      } catch {
+        window.print();
+      }
+    });
+  </script>
+</body>
+</html>

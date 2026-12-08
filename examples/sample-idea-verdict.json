@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "mode": "idea",
+  "target": "全链路赋能一站式 AI 个人知识管理 SaaS 闭环",
+  "targetLabel": "「万能 AI 知识闭环」（样板·点子）",
+  "editionNo": "2026.1208-I",
+  "auditedAt": "2026-12-08T12:25:00.000Z",
+  "depth": "full",
+  "overallScore": 2.2,
+  "stampText": "建议重开",
+  "survivalTime": "6 秒（看完“面向所有人、以后靠生态收费”直接合上 BP）",
+  "aiSlopIndex": 95,
+  "oneLineVerdict": "把五个互联网黑话缝在同一个死过两百次的笔记焦油坑赛道里，面向“所有人”等于面向空气。",
+  "dimensions": [
+    { "hat": "[刻薄VC]", "name": "壁垒与真需求", "score": 2, "comment": "脱离 GPT API 后剩下什么资产？大厂加一个斜杠命令你就毕业。" },
+    { "hat": "[已死竞品考古]", "name": "市场现实", "score": 2, "comment": "Notion AI、Obsidian、ima 全免费或自带，前人坟头草都三米高了。" },
+    { "hat": "[冷漠用户]", "name": "迁移动力", "score": 2, "comment": "用户笔记全躺在微信收藏和 Notion 里，凭什么迁移到你的新孤岛？" },
+    { "hat": "[获客精算师]", "name": "商业闭环", "score": 2, "comment": "既没有客单价数字也没说前 100 付费用户怎么来，纯靠爱发电。" },
+    { "hat": "[AI黑话粉碎机]", "name": "人话含金量", "score": 3, "comment": "51 个字里塞了 5 个黑话词（赋能/闭环/一站式/全链路/生态）。" }
+  ],
+  "findings": [
+    {
+      "id": "P0-1",
+      "severity": "P0",
+      "hat": "[已死竞品考古学家]",
+      "scope": "行业现实",
+      "title": "一头扎进“AI 笔记知识库”超级焦油坑，免费巨头把路堵死",
+      "roast": "你连用户现在免费用微信收藏+豆包/腾讯 ima、或者本地 Obsidian 配免费插件就能干完的事，都没法解释为什么要再多付一份月费。",
+      "proof": "probe-idea.mjs 缺失 5/6 商业核心要素；竞品 Obsidian/Notion/ima 已覆盖核心摘要与检索场景"
+    },
+    {
+      "id": "P1-1",
+      "severity": "P1",
+      "hat": "[冷漠目标用户]",
+      "scope": "定位人群",
+      "title": "受众写着“面向所有人”，实际转化率为零",
+      "roast": "律师需要判例检索合规、程序员需要本地代码片段索引、学生需要复习抽认卡——你全都要的结果是谁的核心工作流都没接进。",
+      "proof": "probe-idea.mjs: FAKE_UNIVERSAL_AUDIENCE (命中“面向所有人”)"
+    }
+  ],
+  "competitors": [
+    { "name": "Obsidian + 本地 AI 插件", "url": "https://obsidian.md", "advantage": "完全免费本地 Markdown 隐私安全，插件生态过千个" }
+  ],
+  "appeals": [],
+  "probeSummary": {
+    "metrics": [
+      { "label": "AI 黑话浓度", "value": "95 / 100" },
+      { "label": "商业要素缺失", "value": "5 / 6 项" },
+      { "label": "付费人群定位", "value": "无 (所有人)" }
+    ]
+  },
+  "limitations": ["示例样板点子数据，用于展示 idea 模式黑子日报排版效果。"]
+}

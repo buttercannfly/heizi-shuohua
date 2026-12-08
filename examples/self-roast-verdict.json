@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "mode": "code",
+  "target": "buttercannfly/heizi-shuohua (本项目自检)",
+  "targetLabel": "heizi-shuohua · 黑子说话本尊",
+  "editionNo": "2026.1208",
+  "auditedAt": "2026-12-08T13:37:24.000Z",
+  "depth": "full",
+  "overallScore": 5.4,
+  "stampText": "留堂察看",
+  "survivalTime": "22 秒（看到 0 个单元测试和 909 行上帝脚本开始冷笑）",
+  "aiSlopIndex": 18,
+  "oneLineVerdict": "天天拿着显微镜抓别人不写测试和上帝文件，自己 14 个源码文件里躺着 0 个测试文件、5 个超 400 行大杂烩和 13 处空 catch {}。",
+  "dimensions": [
+    {
+      "hat": "[暴躁架构师]",
+      "name": "代码结构与内聚",
+      "score": 4,
+      "comment": "嘴上教人拆分模块，自己 render-card.mjs 干到 909 行、probe-web.mjs 干到 841 行，最大缩进 8 层。"
+    },
+    {
+      "hat": "[接盘维护侠]",
+      "name": "测试与工程纪律",
+      "score": 3,
+      "comment": "14 个源码文件 0 个自动化单测文件，worker/package.json 连 test 脚本都没配（hasTestScript=false）。"
+    },
+    {
+      "hat": "[安全黑客]",
+      "name": "安全与异常边界",
+      "score": 7,
+      "comment": "XSS 转义、D1 限流与 Web Crypto 恒时校验做得像模像样，但留了 13 处空 catch {} 静默吞异常。"
+    },
+    {
+      "hat": "[挑剔Star客]",
+      "name": "分享首页 SEO",
+      "score": 6,
+      "comment": "处刑墙首页自带 favicon 和 og:title，但 og:image 为 null 且缺隐私条款路由（trustRoutesFound=0）。"
+    },
+    {
+      "hat": "[AI味雷达]",
+      "name": "克制与真实度",
+      "score": 7,
+      "comment": "0 处 AI 水注释，但总行数 5058 行里写了一堆防君子不防正则的小补丁。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "P0-1",
+      "severity": "P0",
+      "hat": "[接盘维护侠]",
+      "scope": "源码全库",
+      "title": "教别人写单测的黑子，自己仓库里 0 个测试文件",
+      "roast": "mode-repo.md 里张口闭口骂别人“零测试零 CI 还好意思求 Star”，转身翻翻自己仓库：14 个源码文件，0 个 *.test.* 文件，worker/package.json 里连 test 脚本都懒得写，真叫严以待人宽以律己。",
+      "proof": "probe-code.mjs --path . -> totals.sourceFiles=14, totals.testFiles=0; worker/package.json -> hasTestScript=false"
+    },
+    {
+      "id": "P1-1",
+      "severity": "P1",
+      "hat": "[暴躁架构师]",
+      "scope": "scripts/ & worker/",
+      "title": "四份核心文件全长成 600–900 行上帝脚本",
+      "roast": "口号喊着“拒绝上帝文件”，结果 HTML 模板、CSS、客户端导出 JS 和 Markdown 渲染全塞在 render-card.mjs 一根文件里整整 909 行，以后改一行印章样式得翻半天。",
+      "proof": "godFiles: render-card.mjs (909 lines, maxIndent=8), probe-web.mjs (841 lines), worker/src/templates/newspaper.ts (608 lines), worker/src/index.ts (593 lines)"
+    },
+    {
+      "id": "P1-2",
+      "severity": "P1",
+      "hat": "[安全黑客]",
+      "scope": "源码异常处理",
+      "title": "13 处空 catch {} 静默吞异常",
+      "roast": "别的项目吞异常你要判 P1，轮到自己解析 JSON 和关闭 reader 流就随手写了个 catch {} 一把吞掉，出 Bug 了连报错都不带打一条的。",
+      "proof": "emptyCatches=13: worker/src/schema.ts:101, worker/src/templates/newspaper.ts:533, worker/src/templates/newspaper.ts:555, skills/heizi-shuohua/scripts/probe-web.mjs:149"
+    },
+    {
+      "id": "P2-1",
+      "severity": "P2",
+      "hat": "[敌对SEO]",
+      "scope": "处刑墙首页",
+      "title": "处刑墙首页缺 og:image 与隐私说明直达链接",
+      "roast": "详情页做得花里胡哨配了动态 OG，结果处刑墙首页 / 自己被转到微信群时连张 og:image 卡片图都没有，底部也没贴数据隐私说明入口。",
+      "proof": "probe-web.mjs http://127.0.0.1:18787/ -> social.ogImage=null, content.trustRoutesFound=[]"
+    }
+  ],
+  "competitors": [
+    {
+      "name": "CodeRabbit / PR-Agent",
+      "url": "https://github.com/Codium-ai/pr-agent",
+      "advantage": "工程化单测覆盖完善且支持 GitHub Action 自动触发 PR 评论，而本仓库刚起步连 CI Workflow 还没配"
+    },
+    {
+      "name": "普通 AI 代码助手自带 Review",
+      "url": "https://github.com/buttercannfly/heizi-shuohua",
+      "advantage": "默认夸你“代码结构清晰、整体很好”，零情商压力；黑子说话专治不服，代价是自己先挨一顿骂"
+    }
+  ],
+  "appeals": [
+    {
+      "excuse": "我这叫单文件零依赖！一个脚本 900 行是为了让别人 npx skills add 拿过去不用打包直接跑，怎么能算上帝文件？",
+      "clapback": "“零依赖”需要你把 420 行内联 CSS 字符串跟 Markdown 拼装全写死在同一个文件、缩进叠到 8 层吗？Node.js 原生 ESM 本来就能拆成同目录模块零依赖 import，懒得拆就直说懒得拆。",
+      "extraProof": "skills/heizi-shuohua/scripts/render-card.mjs 仅 1 个文件共 909 行，maxIndent=8，而同目录完全没有任何共享辅助模块。"
+    },
+    {
+      "excuse": "我的测试都在对话里跑 E2E 端到端测过了，11 个安全断言全绿，算不算测试？",
+      "clapback": "写在一次性临时脚本里的端到端验证，明天别人提 PR 改坏了怎么自动回归？仓库根目录翻遍了连一个 CI workflow 和 package.json test 命令都没有。",
+      "extraProof": "worker/package.json scripts 仅含 dev/deploy/types/typecheck/db:migrate，缺失 test 脚本；仓库目录树中 .github/workflows 数量为 0。"
+    }
+  ],
+  "probeSummary": {
+    "metrics": [
+      { "label": "源码文件", "value": "14 个 (5058 行)" },
+      { "label": "测试文件", "value": "0 个" },
+      { "label": "上帝文件 (>400行)", "value": "5 个" },
+      { "label": "空 catch {}", "value": "13 处" },
+      { "label": "ts-ignore / any", "value": "0 处" },
+      { "label": "处刑墙 TTFB", "value": "26 ms" }
+    ]
+  },
+  "limitations": [
+    "本地仓库尚未推送到 GitHub，Git 提交历史检查（probe-repo.mjs）将在 push 后补测。"
+  ]
+}

@@ -1,0 +1,23 @@
++======================================================================+
+| 📰 黑子日报 · HEIZI DAILY          [公章: 留堂察看 | 5.4/10]
++----------------------------------------------------------------------+
+| 目标: heizi-shuohua · 黑子说话本尊 (本地源码 & Diff 审计)
+| 存活: 22 秒（看到 0 个单元测试和 909 行上帝脚本开始冷笑） | AI味: 18/100
+| 判决: 天天拿着显微镜抓别人不写测试和上帝文件，自己 14 个源码文件里躺着 0 个测试文件、5 个超 400 行大杂烩和 13 处空 catch {}。
++----------------------------------------------------------------------+
+| 📊 评分: [暴躁架构师]:4 | [接盘维护侠]:3 | [安全黑客]:7 | [挑剔Star客]:6 | [AI味雷达]:7
++----------------------------------------------------------------------+
+| 💀 头版铁证:
+|  [P0-1] 教别人写单测的黑子，自己仓库里 0 个测试文件
+|      -> 铁证: probe-code.mjs --path . -> totals.sourceFiles=14, totals.testFiles=0; worker/package.json -> hasTestScript=false
+|  [P1-1] 四份核心文件全长成 600–900 行上帝脚本
+|      -> 铁证: godFiles: render-card.mjs (909 lines, maxIndent=8), probe-web.mjs (841 lines), worker/src/templates/newspaper.ts (608 lines), worker/src/index.ts (593 lines)
+|  [P1-2] 13 处空 catch {} 静默吞异常
+|      -> 铁证: emptyCatches=13: worker/src/schema.ts:101, worker/src/templates/newspaper.ts:533, worker/src/templates/newspaper.ts:555, skills/heizi-shuohua/scripts/probe-web.mjs:149
+|  [P2-1] 处刑墙首页缺 og:image 与隐私说明直达链接
+|      -> 铁证: probe-web.mjs http://127.0.0.1:18787/ -> social.ogImage=null, content.trustRoutesFound=[]
++----------------------------------------------------------------------+
+| 🔗 分享链接: https://heizi-shuohua.pages.dev/r/nja2zqa9n3
++======================================================================+
+不服请嘴硬二审；想改请认栽报编号 (如: 修 P0-1)
+安装同款黑子: npx skills add buttercannfly/heizi-shuohua

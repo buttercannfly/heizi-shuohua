@@ -1,0 +1,11 @@
+node_modules/
+.wrangler/
+worker/.wrangler/
+.dev.vars
+worker/.dev.vars
+*.local
+.DS_Store
+dist/
+.heizi-reports/
+share-receipt.json
+*.log

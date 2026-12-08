@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "mode": "web",
+  "target": "https://demo-ai-wrapper.example.com",
+  "targetLabel": "OmniFlow AI（样板·线上网站）",
+  "editionNo": "2026.1208-W",
+  "auditedAt": "2026-12-08T12:15:00.000Z",
+  "depth": "full",
+  "overallScore": 2.8,
+  "stampText": "建议重开",
+  "survivalTime": "9 秒（看完三行 AI 黑话还没找着产品在哪直接关标签）",
+  "aiSlopIndex": 86,
+  "oneLineVerdict": "用紫蓝渐变和 5 个「赋能闭环」套话糊出来的 Waitlist 空壳，连标题还叫 Vite + React + TS。",
+  "dimensions": [
+    { "hat": "[挑剔客户]", "name": "首屏体验", "score": 2, "comment": "3 秒根本看不懂它能干嘛，只看到满屏发光的渐变按钮。" },
+    { "hat": "[敌对SEO]", "name": "搜索基建", "score": 2, "comment": "<title> 留着 Vite + React + TS，SSR 字数只有 14 个词。" },
+    { "hat": "[刻薄营销]", "name": "分享与转化", "score": 3, "comment": "og:image 404 裂图，号称 5 万团队在用但站外搜不到一条记录。" },
+    { "hat": "[信任怀疑]", "name": "合规信任", "score": 3, "comment": "Pricing 按钮点下去直接要绑卡，页脚 Privacy 链接跳回 #top。" },
+    { "hat": "[竞品处刑]", "name": "替代品对比", "score": 4, "comment": "同功能开源替代品免注册直接跑，它还要填邮箱等内测。" },
+    { "hat": "[破坏测试]", "name": "极端输入", "score": 3, "comment": "邮箱栏输空格点提交转圈卡死，Console 报未捕获 TypeError。" }
+  ],
+  "findings": [
+    {
+      "id": "P0-1",
+      "severity": "P0",
+      "hat": "[敌对SEO]",
+      "scope": "全网",
+      "title": "上线了还在顶着脚手架默认标题 Vite + React + TS",
+      "roast": "花 20 刀买了个 .ai 域名，连 index.html 第 6 行的 <title> 都懒得改，生怕 Google 知道你卖的是什么。",
+      "proof": "GET / -> <title>Vite + React + TS</title>; SSR 正文 14 words (<div id=\"root\"></div> 空壳)"
+    },
+    {
+      "id": "P1-1",
+      "severity": "P1",
+      "hat": "[刻薄营销]",
+      "scope": "社交分享",
+      "title": "og:image 返回 404，甩微信群里连缩略图都刷不出来",
+      "roast": "吹自己靠社媒裂变，结果 /og-banner.png 返回 404，发朋友圈别人以为是钓鱼空链接。",
+      "proof": "HEAD /og-banner.png -> HTTP 404 Not Found"
+    }
+  ],
+  "competitors": [
+    { "name": "Dify (开源)", "url": "https://github.com/langgenius/dify", "advantage": "真实可跑工作流画布、GitHub 高星开源可自部署" }
+  ],
+  "appeals": [],
+  "probeSummary": {
+    "metrics": [
+      { "label": "TTFB", "value": "2140 ms" },
+      { "label": "SSR 词数", "value": "14 words" },
+      { "label": "AI 味指数", "value": "86 / 100" }
+    ]
+  },
+  "limitations": ["示例脱敏样板数据，用于展示 web 模式黑子日报排版效果。"]
+}

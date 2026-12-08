@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "mode": "repo",
+  "target": "sample-org/hyper-agent-scaffold",
+  "targetLabel": "hyper-agent-scaffold（样板·开源仓库）",
+  "editionNo": "2026.1208-R",
+  "auditedAt": "2026-12-08T12:20:00.000Z",
+  "depth": "full",
+  "overallScore": 3.6,
+  "stampText": "当场劝退",
+  "survivalTime": "18 秒（看到 README 贴了 9 个徽章但仓库里没有 tests/ 目录直接关页）",
+  "aiSlopIndex": 74,
+  "oneLineVerdict": "README 吹得像企业级下一代框架，点进目录树一看 1 个单文件脚本配 9 个装饰徽章，连 LICENSE 都没写。",
+  "dimensions": [
+    { "hat": "[挑刺Star客]", "name": "README 含金量", "score": 4, "comment": "贴了 9 个 Shields 徽章却连 1 张真实运行截图都没有。" },
+    { "hat": "[源码侦探]", "name": "源码实现", "score": 4, "comment": "整个项目核心代码 180 行，文档倒是写了 4000 字。" },
+    { "hat": "[维护验尸官]", "name": "工程纪律", "score": 3, "comment": "最近 20 条 commit 里 14 条叫 update / fix，0 测试 0 CI。" },
+    { "hat": "[安全与依赖]", "name": "合规卫生", "score": 3, "comment": "根目录直接把 .DS_Store 和 .env 模板混一起提交，无 LICENSE。" },
+    { "hat": "[竞品处刑官]", "name": "生态对比", "score": 4, "comment": "老牌替代品单测齐全还支持插件，你这连 npm test 都报错。" }
+  ],
+  "findings": [
+    {
+      "id": "P0-1",
+      "severity": "P0",
+      "hat": "[挑刺Star客]",
+      "scope": "README",
+      "title": "Live Demo 链接直接 404，安装命令缺前置包报错",
+      "roast": "首页第一行写着“点击体验在线 Demo”，点进去 Vercel 报 DEPLOYMENT_NOT_FOUND，求 Star 之前自己点过一次吗？",
+      "proof": "homepageProbe: GET https://hyper-demo.vercel.app -> HTTP 404 (DEPLOYMENT_NOT_FOUND)"
+    },
+    {
+      "id": "P1-1",
+      "severity": "P1",
+      "hat": "[安全与依赖审计]",
+      "scope": "仓库根目录",
+      "title": "开源仓库缺 LICENSE，用你的代码等于裸奔侵权",
+      "roast": "求 Star 求得飞起，LICENSE 文件却空白——按 GitHub 默认版权，谁敢 fork 上生产谁就是侵权，哪个正经团队敢用？",
+      "proof": "GitHub API meta.license = null; 根目录文件树无 LICENSE / COPYING"
+    }
+  ],
+  "competitors": [
+    { "name": "同类高星 CLI 框架", "url": "https://github.com/vercel/ai", "advantage": "完整 MIT 协议、数百个真实单测与清晰多包发布流" }
+  ],
+  "appeals": [],
+  "probeSummary": {
+    "metrics": [
+      { "label": "水提交占比", "value": "70% (14/20)" },
+      { "label": "测试 / CI", "value": "False / False" },
+      { "label": "LICENSE", "value": "MISSING" }
+    ]
+  },
+  "limitations": ["示例脱敏样板数据，用于展示 repo 模式黑子日报排版效果。"]
+}

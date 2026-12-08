@@ -1,0 +1,129 @@
+<div align="center">
+
+# 📰 Heizi Shuohua (`heizi-shuohua`) — The Brutal AI Hater Skill
+
+**"Everyone teaches you how to prompt AI into flattering you. Now it's AI's turn to roast you awake."**
+
+Evidence-only audits · Zero sycophancy · Interactive **Appeals Court** clapbacks · Retro **Heizi Daily** newspaper cards + optional **Cloudflare** private/public Hall of Shame
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-111111?style=flat-square)](./LICENSE)
+[![CI](https://github.com/buttercannfly/heizi-shuohua/actions/workflows/ci.yml/badge.svg)](https://github.com/buttercannfly/heizi-shuohua/actions/workflows/ci.yml)
+[![GitHub Stars](https://img.shields.io/github/stars/buttercannfly/heizi-shuohua?style=flat-square&color=D62828)](https://github.com/buttercannfly/heizi-shuohua/stargazers)
+[![Agent Skills](https://img.shields.io/badge/Agent_Skills-Claude_Code_%7C_Cursor_%7C_Codex_%7C_Antigravity-111111?style=flat-square)](#-30-second-install)
+[![Hall of Shame](https://img.shields.io/badge/Cloudflare-Live_Hall_of_Shame-B45309?style=flat-square)](https://heizi-shuohua.pages.dev/)
+
+**[中文文档](./README.md) · [English README](./README.en.md) · [🌐 Live Hall of Shame](https://heizi-shuohua.pages.dev/) · [🔥 Submit a Site/Repo to Roast](https://github.com/buttercannfly/heizi-shuohua/issues/new?template=roast-me.md) · [Cloudflare Self-Hosting](./docs/DEPLOY-CLOUDFLARE.md)**
+
+</div>
+
+---
+
+## 🎯 Live Catch: Black-Box Roasting `cursor.com` (5.5 / 10)
+
+Standard AI code & product reviewers suffer from terminal politeness: *"Overall great work, solid architecture, lots of potential!"* Then real strangers close your tab in 8 seconds.
+
+We pointed `heizi-shuohua` (pure black-box guest mode) at **Cursor (`https://cursor.com/`)** and caught real production blunders live:
+- **15,261-byte Content-Security-Policy header** leaking internal `staging` / `govcloud` bucket origins while exceeding Node.js `fetch()`'s default header limit (`fetch failed`), AND blocking Cursor's own client script in the browser console;
+- **Soft-404 returning HTTP 200 OK** on non-existent routes with duplicated legacy `<title>` tags;
+- **17 / 17 hero images missing `alt` attributes**, Lighthouse Best Practices `73/100`, Agentic Browsing `50/100`.
+
+> 🔗 **Read the live report**: [**Cursor Verdict Card (`https://heizi-shuohua.pages.dev/r/af6c6gpdf5`)**](https://heizi-shuohua.pages.dev/r/af6c6gpdf5)
+
+<p align="center">
+  <a href="https://heizi-shuohua.pages.dev/r/af6c6gpdf5">
+    <img src="./examples/screenshots/cursor-roast-cover.png" alt="Heizi Daily live black-box roast of cursor.com" width="760" />
+  </a>
+</p>
+
+---
+
+## ⚡ 30-Second Install
+
+Compatible with **Claude Code / Cursor / Codex CLI / Antigravity / OpenClaw**:
+
+```bash
+npx skills add buttercannfly/heizi-shuohua
+```
+
+<details>
+<summary>Or clone and copy manually</summary>
+
+```bash
+git clone https://github.com/buttercannfly/heizi-shuohua.git
+cp -r heizi-shuohua/skills/heizi-shuohua ~/.claude/skills/       # Claude Code
+cp -r heizi-shuohua/skills/heizi-shuohua ~/.cursor/skills/       # Cursor
+cp -r heizi-shuohua/skills/heizi-shuohua ~/.codex/skills/        # Codex CLI
+cp -r heizi-shuohua/skills/heizi-shuohua ~/.gemini/config/skills/ # Antigravity
+```
+
+</details>
+
+**Example prompts**:
+- *"Roast my live site strictly as a grumpy black-box visitor: https://your-app.com"*
+- *"Grill this GitHub repo: https://github.com/owner/repo"*
+- *"Stop being polite — run heizi-shuohua on `./src` and roast my worst engineering debt"*
+- *"Stress-test this startup pitch: [paste PRD / landing copy]"*
+
+> 💡 Want to see it in action before installing? Drop your URL or repo in **[🔥 Issues · Roast Me](https://github.com/buttercannfly/heizi-shuohua/issues/new?template=roast-me.md)**.
+
+---
+
+## 🪞 Eating Our Own Cooking First: Self-Roast (5.4 / 10) & Appeals Court
+
+Before shipping `heizi-shuohua`, we ran `probe-code.mjs` on **`buttercannfly/heizi-shuohua` itself**—and got slapped with a **P0** (`14 source files, 0 test files`, a `909-line` god script, and `13 empty catch {}` blocks).
+
+When we tried arguing *"it's a zero-dep single-file skill so it doesn't need tests!"*, the **Appeals Court** pulled exact line counts and zero CI workflows to clap back—only switching back into helpful engineer mode once we admitted fault and said `fix P0-1`. That self-roast forced us to ship **`tests/scripts.test.mjs` + GitHub Actions CI** before v1.0.
+
+> 🔗 **Live self-roast card**: [**Heizi Self-Roast (`https://heizi-shuohua.pages.dev/r/nja2zqa9n3`)**](https://heizi-shuohua.pages.dev/r/nja2zqa9n3)
+
+<p align="center">
+  <a href="https://heizi-shuohua.pages.dev/r/nja2zqa9n3">
+    <img src="./examples/screenshots/self-roast-card.png" alt="Heizi Shuohua self-roast report" width="760" />
+  </a>
+</p>
+
+---
+
+## 🏛️ 4 Auto-Routed Audit Modes (Zero npm Dependencies)
+
+Every probe script under `skills/heizi-shuohua/scripts/` runs on vanilla **Node.js >= 18** with zero third-party packages:
+
+| Mode | Trigger Input | Probe Script | What Gets Grilled |
+| :--- | :--- | :--- | :--- |
+| **`web`** | Live URL / SaaS | `probe-web.mjs` | Guest UX, TTFB, SEO canonical/307 loops & `Soft-404`, broken `og:image`, AI-slop tells, mobile overflow & Slow 3G |
+| **`repo`** | `github.com/owner/repo` | `probe-repo.mjs` | README hype vs source reality, missing `LICENSE`/tests/CI, low-effort commits, dead links, real competitors |
+| **`code`** | Local dir / file / `git diff` | `probe-code.mjs` | Exact `file:line` god files, empty `catch {}`, `console.log` / TODO debt, masked secret alerts, zero-test blind spots |
+| **`idea`** | Startup pitch / PRD / copy | `probe-idea.mjs` | Buzzword inflation detector, 6 missing business pillars, live existing/dead competitor checks |
+
+Each audit outputs 4 local artifacts: `heizi-report.md`, standalone `heizi-newspaper.html` (with client-side PNG export), `heizi-badge.svg`, and `heizi-terminal.txt`.
+
+---
+
+## ☁️ Cloudflare Pages Share Service & Live Hall of Shame (`worker/`)
+
+Hosted at **[https://heizi-shuohua.pages.dev](https://heizi-shuohua.pages.dev)** (open-source Cloudflare Pages Functions + D1 + R2 in `worker/`, zero LLM cost):
+- **Private by token** (`/r/<id>?k=<viewToken>`): `noindex` headers, hidden from homepage feed;
+- **One-click public Hall of Shame**: Toggle with `manageToken` to publish on **[the live wall](https://heizi-shuohua.pages.dev/)** for community voting (`Fair Roast` vs `Defend Author`), or permanently delete along with R2 screenshots.
+
+<p align="center">
+  <a href="https://heizi-shuohua.pages.dev/">
+    <img src="./examples/screenshots/hall-of-shame-preview.png" alt="Live Cloudflare Hall of Shame preview" width="760" />
+  </a>
+</p>
+
+---
+
+## 🔒 Privacy & Local-Code Zero-Upload Guarantee (Verified in CI)
+
+1. **Local code & ideas hard-blocked from auto-upload**: [`publish-report.mjs`](./skills/heizi-shuohua/scripts/publish-report.mjs) exits with status **`3`** (`blockedByPrivacyGate: true`, asserted in [`tests/scripts.test.mjs`](./tests/scripts.test.mjs)) on `code` or `idea` modes unless `--confirm-upload` is explicitly passed.
+2. **Never uploads raw source code**: Even with `--confirm-upload`, only redacted structured critique JSON is transmitted.
+3. **Double secret redaction**: `probe-code.mjs` emits only 4-char masked previews (`sk-p****`) + `file:line`; `publish-report.mjs` scrubs token patterns to `[REDACTED]` pre-flight.
+4. **Offline kill-switch**: `export HEIZI_OFFLINE=1` disables all outbound sharing calls.
+
+---
+
+## ⭐ Star History & License
+
+[![Star History Chart](https://api.star-history.com/svg?repos=buttercannfly/heizi-shuohua&type=Date)](https://www.star-history.com/#buttercannfly/heizi-shuohua&Date)
+
+[MIT](./LICENSE) © 2026 [ropzislaw (`@buttercannfly`)](https://github.com/buttercannfly)

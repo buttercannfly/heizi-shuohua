@@ -1,0 +1,20 @@
+{
+  "name": "heizi-shuohua",
+  "version": "1.0.0",
+  "description": "「黑子说话」— 拒绝 AI 舔狗，用硬铁证专治不服的开发者毒舌评审官（支持网站 URL / GitHub 仓库 / 本地代码与 PR / 产品点子与 PRD，输出黑子日报判决长图与 Cloudflare 分享链接）",
+  "author": {
+    "name": "ropzislaw",
+    "url": "https://github.com/buttercannfly/heizi-shuohua"
+  },
+  "repository": "https://github.com/buttercannfly/heizi-shuohua",
+  "license": "MIT",
+  "keywords": [
+    "heizi-shuohua",
+    "roast",
+    "hater",
+    "code-review",
+    "seo-audit",
+    "product-critique",
+    "chinese"
+  ]
+}

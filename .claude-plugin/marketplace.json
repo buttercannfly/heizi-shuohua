@@ -1,0 +1,15 @@
+{
+  "name": "buttercannfly-heizi-shuohua",
+  "owner": {
+    "name": "ropzislaw",
+    "url": "https://github.com/buttercannfly"
+  },
+  "plugins": [
+    {
+      "name": "heizi-shuohua",
+      "source": "./",
+      "description": "「黑子说话」— 拒绝 AI 舔狗，用硬铁证专治不服的开发者毒舌评审官",
+      "version": "1.0.0"
+    }
+  ]
+}
