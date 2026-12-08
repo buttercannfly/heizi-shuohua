@@ -35,6 +35,15 @@ We pointed `heizi-shuohua` (pure black-box guest mode) at **Cursor (`https://cur
   </a>
 </p>
 
+### 🏆 Live Hall of Shame Benchmarks (Real Unauthenticated Audits)
+
+| Target | Verdict Score | AI Slop | Verified Production Catches | Live Card |
+| :--- | :---: | :---: | :--- | :--- |
+| **Cursor (`cursor.com`)** | **5.5 / 10** | `15%` | `15,261B` CSP leaking staging buckets & breaking Node `fetch()`, Soft-404 HTTP `200`, `17/17` missing `alt` | [View Card ↗](https://heizi-shuohua.pages.dev/r/af6c6gpdf5) |
+| **Bolt.new (`bolt.new`)** | **5.2 / 10** | `11%` | Lighthouse Agentic **`33/100`**, missing `<main>`, cold guest `401` + FedCM console errors, `31` cookies (`3.54MB`) | [View Card ↗](https://heizi-shuohua.pages.dev/r/92d9hh67fg) |
+| **Linear (`linear.app`)** | **5.7 / 10** | `0%` | Lighthouse A11y **`85/100`** (`button-name=0`, `14px` targets, right-clipped `390px` copy), Soft-404 `200`, `250` requests | [View Card ↗](https://heizi-shuohua.pages.dev/r/6bbtp4t24d) |
+| **heizi-shuohua (Self-Roast)** | **5.4 / 10** | `18%` | `14` files with `0` unit tests, `909`-line god script, `13` empty `catch {}` (forced us to ship CI) | [View Card ↗](https://heizi-shuohua.pages.dev/r/nja2zqa9n3) |
+
 ---
 
 ## ⚡ 30-Second Install

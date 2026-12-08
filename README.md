@@ -35,6 +35,15 @@
   </a>
 </p>
 
+### 🏆 最新公开处刑墙战果（全部纯黑盒实测，点击看原版报告）
+
+| 被审判产品 | 公章定级 | AI 黑话 | 抓包 / 真机实锤硬伤 | 在线报告 |
+| :--- | :---: | :---: | :--- | :--- |
+| **Cursor (`cursor.com`)** | 留堂察看 **5.5** | `15%` | `15,261B` CSP 泄漏内网桶并撑崩 Node `fetch()` · Soft-404 返回 `200` · `17/17` 图缺 `alt` | [看报告 ↗](https://heizi-shuohua.pages.dev/r/af6c6gpdf5) |
+| **Bolt.new (`bolt.new`)** | 留堂察看 **5.2** | `11%` | Agentic Browsing 仅 `33/100` · 忘写 `<main>` · 游客冷访问 Console 爆 `401` + FedCM 错误 · `31` Cookie (`3.54MB`) | [看报告 ↗](https://heizi-shuohua.pages.dev/r/92d9hh67fg) |
+| **Linear (`linear.app`)** | 留堂察看 **5.7** | `0%` | A11y `85/100`（手机菜单无 `aria-label`、11 控件仅 `14px` 高、390px 演示区文字右裁）· Soft-404 `200` · `250` 请求 | [看报告 ↗](https://heizi-shuohua.pages.dev/r/6bbtp4t24d) |
+| **heizi-shuohua（本尊自黑）** | 留堂察看 **5.4** | `18%` | `14` 文件 `0` 单测 · `909` 行上帝脚本 · `13` 处空 `catch {}`（已被骂醒补齐 CI） | [看报告 ↗](https://heizi-shuohua.pages.dev/r/nja2zqa9n3) |
+
 ---
 
 ## ⚡ 30 秒极速安装
