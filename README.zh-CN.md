@@ -55,10 +55,12 @@ cp -r heizi-shuohua/skills/heizi-shuohua ~/.gemini/config/skills/ # Antigravity
 | :--- | :---: | :--- | :---: |
 | **Supabase (`supabase.com`)** | 勉强及格 **6.5** | 并列海外开发工具榜首，但冷访首屏与游客交互仍有真实摩擦 | [看报告 ↗](https://heizi-shuohua.pages.dev/r/ag4ksmmbr2) |
 | **simpl. (`itsimpl.com`)** | 勉强及格 **6.5** | 409KB 轻载 + 满配 HSTS/CSP/XCTO/XFO，但 `/apply` + GA4 全站零隐私/条款、`12/16` 缺 `alt`、`founder.webp` 重复拉取 | [看报告 ↗](https://heizi-shuohua.pages.dev/r/hk6nxan6d7) |
+| **Resend (`resend.com`)** | 勉强及格 **6.1** | 暗黑质感与 `73/73` 全图 `alt` 过关，但生产 CSP 泄漏 AWS 账号 **`961341540729`** 且放行 `'unsafe-eval'`、无授权跑 FingerprintJS + PostHog 录屏、冷载 **`4,383 KB`**、零 `<main>`/`<nav>` | [看报告 ↗](https://heizi-shuohua.pages.dev/r/2bj2bnwcxr) |
 | **Linear (`linear.app`)** | 留堂察看 **5.7** | A11y **`85/100`**（手机菜单无 `aria-label`、11 控件仅 `14px` 高、390px 文案右裁）· Soft-404 `200` · `250` 请求 | [看报告 ↗](https://heizi-shuohua.pages.dev/r/6bbtp4t24d) |
 | **Work at AI Lab (`workatailab.com`)** | 留堂察看 **5.6** | 单页裸 HTML 重 **`1.24 MB`** (`897ms` TTFB) · `15/15` Logo 缺 `alt` · 四大安全头 `0/4` + PostHog 录屏 · `80` 处 `<44px` | [看报告 ↗](https://heizi-shuohua.pages.dev/r/5kf543thrd) |
 | **Cursor (`cursor.com`)** | 留堂察看 **5.5** | **`15,261B` CSP** 泄漏内网桶并撑崩 Node `fetch()` · Soft-404 返回 `200` · `17/17` 图缺 `alt` | [看报告 ↗](https://heizi-shuohua.pages.dev/r/af6c6gpdf5) |
 | **heizi-shuohua（本尊自黑）** | 留堂察看 **5.4** | `14` 文件 `0` 单测 · `909` 行上帝脚本 · `13` 处空 `catch {}`（已被骂醒补齐 CI） | [看报告 ↗](https://heizi-shuohua.pages.dev/r/nja2zqa9n3) |
+| **Devin (`devin.ai`)** | 留堂察看 **5.4** | 首页裸 HTML **`1.89 MB`** · 零 CSP + `15` Cookie + 冷访 **`401`**/ORB 报错 · **`181/311`** 缺 `alt` + 禁缩放 · 390px 演示右裁 | [看报告 ↗](https://heizi-shuohua.pages.dev/r/e0vyaevjmr) |
 | **n8n (`n8n.io`)** | 留堂察看 **5.2** | **`HSTS: max-age=0`**（相当于关闭）· Report-Only CSP 泄漏 **`internal.n8n.cloud`** 并报 60+ 违规 · `282` 请求 · `65/77` 缺 `alt` · 无 `<main>` | [看报告 ↗](https://heizi-shuohua.pages.dev/r/0rfvjbck7d) |
 | **Bolt.new (`bolt.new`)** | 留堂察看 **5.2** | Agentic Browsing 仅 `33/100` · 忘写 `<main>` · 游客冷访问 Console 爆 `401` + FedCM 错误 · `31` Cookie (`3.54MB`) | [看报告 ↗](https://heizi-shuohua.pages.dev/r/92d9hh67fg) |
 | **Base44 (`base44.com`)** | 留堂察看 **5.2** | 冷载 `150` 请求 / `33` 域 / `22` Cookie · 零 CSP/XCTO/XFO · Tapad ORB 报错 · `36/47` 图缺 `alt` | [看报告 ↗](https://heizi-shuohua.pages.dev/r/cwynpvemtf) |

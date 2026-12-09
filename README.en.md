@@ -53,16 +53,18 @@ cp -r heizi-shuohua/skills/heizi-shuohua ~/.gemini/config/skills/ # Antigravity
 
 ## 🏆 Live Hall of Shame (Overseas Production Benchmark)
 
-We pointed `heizi-shuohua` (strict guest-only black-box mode) at famous AI, dev-tool, and SaaS sites. **Only 2 broke `6.0 / 10` Pass:**
+We pointed `heizi-shuohua` (strict guest-only black-box mode) at famous AI, dev-tool, and SaaS sites. **Only 3 broke `6.0 / 10` Pass:**
 
 | Target | Verdict | Verified Production Catches (Zero Guessing) | Live Card |
 | :--- | :---: | :--- | :---: |
 | **Supabase (`supabase.com`)** | **6.5 / 10** Pass | Co-leader across audited dev-tools; still ships real DOM & guest UX friction | [View Card ↗](https://heizi-shuohua.pages.dev/r/ag4ksmmbr2) |
 | **simpl. (`itsimpl.com`)** | **6.5 / 10** Pass | Lean 409KB + full HSTS/CSP/XCTO/XFO, yet 0 Privacy/Terms on `/apply` + GA4, `12/16` no `alt`, `founder.webp` fetched 2x | [View Card ↗](https://heizi-shuohua.pages.dev/r/hk6nxan6d7) |
+| **Resend (`resend.com`)** | **6.1 / 10** Pass | Crisp UI & `73/73` img `alt` pass, yet prod CSP leaks AWS ID `961341540729` + `'unsafe-eval'`, unconsented FingerprintJS + PostHog replay, `4,383 KB` cold load, `0` `<main>`/`<nav>` | [View Card ↗](https://heizi-shuohua.pages.dev/r/2bj2bnwcxr) |
 | **Linear (`linear.app`)** | **5.7 / 10** Fail | A11y **`85/100`** (`button-name=0`, `14px` targets, right-clipped `390px` copy), Soft-404 `200`, `250` requests | [View Card ↗](https://heizi-shuohua.pages.dev/r/6bbtp4t24d) |
 | **Work at AI Lab (`workatailab.com`)** | **5.6 / 10** Fail | **`1.24 MB`** single HTML (`897ms` TTFB), **`15/15`** logos missing `alt`, 0/4 security headers + PostHog replay, `80` `<44px` targets | [View Card ↗](https://heizi-shuohua.pages.dev/r/5kf543thrd) |
 | **Cursor (`cursor.com`)** | **5.5 / 10** Fail | **`15,261B` CSP** leaking staging/govcloud buckets & breaking Node `fetch()`, Soft-404 `200`, `17/17` imgs missing `alt` | [View Card ↗](https://heizi-shuohua.pages.dev/r/af6c6gpdf5) |
 | **heizi-shuohua (`Self-Roast`)** | **5.4 / 10** Fail | `14` files with `0` unit tests, `909`-line god script, `13` empty `catch {}` (forced us to ship CI before v1.0) | [View Card ↗](https://heizi-shuohua.pages.dev/r/nja2zqa9n3) |
+| **Devin (`devin.ai`)** | **5.4 / 10** Fail | **`1.89 MB`** raw HTML (`2,696 KB` load), ZERO CSP + `15` cookies + guest `401`/ORB errors, `181/311` no `alt` + `user-scalable=no`, mobile demo clips | [View Card ↗](https://heizi-shuohua.pages.dev/r/e0vyaevjmr) |
 | **n8n (`n8n.io`)** | **5.2 / 10** Fail | **`HSTS: max-age=0`** (disabled!), Report-Only CSP leaking **`internal.n8n.cloud`** + 60+ self-violations, `282` reqs (`175` Nuxt JS + 6 MP4), **`65/77`** no `alt`, no `<main>` | [View Card ↗](https://heizi-shuohua.pages.dev/r/0rfvjbck7d) |
 | **Bolt.new (`bolt.new`)** | **5.2 / 10** Fail | Agentic **`33/100`**, missing `<main>`, cold guest `401` + FedCM console errors, `31` cookies (`3.54MB`) | [View Card ↗](https://heizi-shuohua.pages.dev/r/92d9hh67fg) |
 | **Base44 (`base44.com`)** | **5.2 / 10** Fail | `150` cold reqs / `33` hosts / `22` pre-consent cookies, zero CSP/XCTO/XFO, `pixel.tapad.com` ORB fail, `36/47` no `alt` | [View Card ↗](https://heizi-shuohua.pages.dev/r/cwynpvemtf) |
