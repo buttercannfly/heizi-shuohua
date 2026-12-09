@@ -15,8 +15,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Run zero-dependency skill script tests
-        run: node --test tests/scripts.test.mjs
+      - name: Run zero-dependency skill script and billing tests
+        run: node --test tests/scripts.test.mjs tests/creem-billing.test.mjs
 
   worker-typecheck:
     name: Cloudflare Worker Typecheck

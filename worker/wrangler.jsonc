@@ -18,9 +18,17 @@
       "bucket_name": "heizi-shuohua-screenshots"
     }
   ],
+  "ai": {
+    "binding": "AI"
+  },
+  "browser": {
+    "binding": "BROWSER"
+  },
   "vars": {
     "GITHUB_REPO_URL": "https://github.com/buttercannfly/heizi-shuohua",
     "INSTALL_CMD": "npx skills add buttercannfly/heizi-shuohua",
-    "SITE_NAME": "黑子日报 · 黑子说话"
+    "SITE_NAME": "黑子日报 · 黑子说话",
+    "DEFAULT_AI_MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "CLOUD_ROAST_ENABLED": "true"
   }
 }

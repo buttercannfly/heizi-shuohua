@@ -116,7 +116,8 @@ Each audit outputs 4 local artifacts: `heizi-report.md`, standalone `heizi-newsp
 
 > **100% Local-First by Default**: Every roast stays strictly on your machine until you explicitly ask to generate a share link (`--confirm-upload`).
 
-Hosted at **[https://heizi-shuohua.pages.dev](https://heizi-shuohua.pages.dev)** (open-source Cloudflare Pages Functions + D1 + R2 in `worker/`, zero external LLM cost):
+Hosted at **[https://heizi-shuohua.pages.dev](https://heizi-shuohua.pages.dev)** (open-source Cloudflare Pages Functions + D1 + R2 + Browser Rendering + Workers AI in `worker/`):
+- **Live Cloud Roast (1 Free Roast Included)**: Drop any public URL on the homepage for real Cloudflare Chromium desktop/mobile captures + an evidence-backed verdict (**`1` free cloud roast per visitor**, with optional Creem credit packs at **`$2.99 / 5` or `$9.99 / 30`**—or run locally forever free via `npx skills add`);
 - **Private by token when shared** (`/r/<id>?k=<viewToken>`): `noindex` headers, hidden from homepage feed;
 - **One-click public Hall of Shame**: Toggle with `manageToken` to publish on **[the live wall](https://heizi-shuohua.pages.dev/)** for community voting (`Fair Roast` vs `Defend Author`), or permanently delete along with R2 screenshots.
 

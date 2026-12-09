@@ -1,10 +1,13 @@
+import { translateStamp, type Lang } from '../i18n';
 import { esc } from '../schema';
 
-export function renderBadgeSvg(stampText: string, overallScore: number): string {
-  const left = '黑子日报';
-  const right = `${stampText} · ${overallScore.toFixed(1)}/10`;
-  const leftWidth = 76;
-  const rightWidth = Math.max(102, right.length * 10 + 24);
+export function renderBadgeSvg(stampText: string, overallScore: number, lang: Lang = 'zh'): string {
+  const left = lang === 'en' ? 'HEIZI' : '黑子日报';
+  const translatedStamp = translateStamp(stampText, lang);
+  const right = `${translatedStamp} · ${overallScore.toFixed(1)}/10`;
+  const leftWidth = lang === 'en' ? 62 : 76;
+  const charUnit = lang === 'en' ? 7.5 : 10;
+  const rightWidth = Math.max(106, Math.round(right.length * charUnit + 24));
   const totalWidth = leftWidth + rightWidth;
   const rightColor = overallScore < 4.5 ? '#D62828' : overallScore < 6.5 ? '#B45309' : '#1F2937';
 

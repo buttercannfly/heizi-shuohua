@@ -122,7 +122,8 @@ cp -r heizi-shuohua/skills/heizi-shuohua ~/.gemini/config/skills/ # Antigravity
 
 > **默认全本地运行（零静默上传）**：所有评测报告、报纸长图与徽章默认仅保存本地，只有在你主动要求“生成在线分享链接”时才通过 `--confirm-upload` 发布。
 
-在线共享服务已部署在 **[https://heizi-shuohua.pages.dev](https://heizi-shuohua.pages.dev)**（全部源码在 **`worker/`**，基于 Cloudflare Pages Functions + D1 + R2，无外部 LLM 成本）：
+在线云服务已部署在 **[https://heizi-shuohua.pages.dev](https://heizi-shuohua.pages.dev)**（全部源码在 **`worker/`**，基于 Cloudflare Pages Functions + D1 + R2 + Browser Rendering + Workers AI + Creem 收银）：
+- **在线云端真机开喷（限免费 1 次体验）**：在首页输入任意公网网址即可云端拉起 Chromium 抓取桌面/手机双图并出报（**每位访客免费试喷 1 次**，后续可通过 Creem 选购 `$2.99 / 5 次` 或 `$9.99 / 30 次` 额度包；装本地 Skill 依然永久 100% 免费）；
 - **显式分享默认 `private` 私密链接**（`/r/<id>?k=<viewToken>`）：强校验口令、`X-Robots-Tag: noindex`，不上首页广场；
 - **可选一键 `public` 上墙**：凭生成回执中的 `manageToken` 可随时把判决书切换为公开，登上首页 **[黑子公开处刑墙](https://heizi-shuohua.pages.dev/)** 接受围观投票（`👍 喷得太准` / `🛡️ 替作者嘴硬`），或一键连带 R2 截图永久销毁。
 

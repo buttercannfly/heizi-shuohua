@@ -1,9 +1,26 @@
 # Cloudflare Pages 分享服务 3 步部署指南
 
-`worker/` 是一个零 LLM API 成本的 Cloudflare Pages Functions + D1 + R2 服务端：
-- 负责托管可分享的「黑子日报」详情页（`/r/:id`），默认输出 `*.pages.dev` 域名
+`worker/` 是一个基于 Cloudflare Pages Functions + D1 + R2 + **Browser Rendering** + **Workers AI** 的完整服务端：
+- 负责在线“云端开浏览器直喷”体验（`POST /api/roast`：边缘探针 + 云端无头 Chromium 桌面/手机截屏 + Workers AI 判决生成，含 SSRF 防护、24h 同 URL 公开缓存、**默认每访客限免费试喷 1 次 + Creem 双档额度包 `$2.99 / 5 次` 与 `$9.99 / 30 次`**；可在 `worker/wrangler.jsonc` 以 `"CLOUD_ROAST_ENABLED"` 开关）
+- 托管可分享的「黑子日报」详情页（`/r/:id`），默认输出 `*.pages.dev` 域名
 - 严格执行 `private`（必须带 `?k=<viewToken>` 且带 `noindex`）与 `public`（登上首页「黑子公开处刑墙」）权限隔离
 - 托管 R2 截图、生成动态 SVG 认证徽章（`/badge/:id.svg`）与动态头版 OG 卡片（`/og/:id.svg`）
+
+*(可选)* 如需在云端开喷中使用外部 OpenAI 兼容模型（默认使用 Cloudflare Workers AI `llama-3.3-70b-instruct-fp8-fast`）或开启 Turnstile 人机验证，可通过 `npx wrangler pages secret put LLM_API_KEY --project-name <your-project-name>` 与 `TURNSTILE_SECRET_KEY` 注入。
+
+### 对接 Creem 收款（免费 1 次后解锁 `$2.99 / 5 次` 与 `$9.99 / 30 次`）
+1. 在 [Creem Dashboard](https://creem.io) 创建两个一次性支付商品（One-time）：`$2.99`（5 次云端额度）与 `$9.99`（30 次云端额度），记下两个 `prod_...` Product ID。
+2. 在 Creem -> **Developers -> Webhooks** 新增 Endpoint：
+   - URL：`https://<your-domain>/api/creem/webhook`（官方示例：`https://heizi-shuohua.pages.dev/api/creem/webhook`）
+   - 订阅事件：`checkout.completed`
+3. 依次写入 Cloudflare Pages Secrets：
+   ```bash
+   npx wrangler pages secret put PASS_SIGNING_SECRET --project-name <your-project-name>
+   npx wrangler pages secret put CREEM_API_KEY --project-name <your-project-name>
+   npx wrangler pages secret put CREEM_WEBHOOK_SECRET --project-name <your-project-name>
+   npx wrangler pages secret put CREEM_PRODUCT_ID_PACK5 --project-name <your-project-name>
+   npx wrangler pages secret put CREEM_PRODUCT_ID_PACK30 --project-name <your-project-name>
+   ```
 
 ---
 
